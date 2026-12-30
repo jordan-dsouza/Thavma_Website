@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #ffc0cb;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+/*
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+*/
+        .grid {
+            display: grid;
+            /* Default for mobile: Forces exactly 2 equal columns */
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Tablet and Desktop: Switches to responsive columns up to a maximum of 4 */
+        @media (min-width: 600px) {
+            .grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+
+
+        /*CARD*/
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        /*CARD IMAGE*/
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        /*CARD BODY*/
+        .card-body {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .category {
+            color: #888;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .title {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+        /*CARD DROPDOWN BUTTON*/
+        .btn {
+            display: block;
+            text-align: center;
+            background: #3498db;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        
+        /*PRODUCT SPECIFICATION DROPDOWN*/
+        .spec-dropdown {
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .spec-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        .spec-btn {
+            background-color: #2980b9;
+        }
+
+        .spec-content {
+            display: none;
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 12px;
+            margin-top: 8px;
+        }
+
+        .spec-content.show {
+            display: block;
+        }
+
+        .spec-content ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .spec-content li {
+            color: #555;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 4px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>Thavma Product Catalog</h1>
+        <p>Explore our handcrafted products</p>
+    </div>
+
+    <div class="grid">
+        {% for product in products %}
+        <div class="card">
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+
+            <div class="card-body">
+                <div>
+                    <div class="category">{{ product.category }}</div>
+                    <h3 class="title">{{ product.name }}</h3>
+                </div>
+
+                <div>
+                    <div class="price">{{ product.price }}</div>
+
+                    <div class="spec-dropdown">
+                        <button
+                            type="button"
+                            class="spec-btn"
+                            aria-expanded="false"
+                            onclick="toggleSpecs(this)">
+                            View Specifications ▼
+                        </button>
+
+                        <div class="spec-content">
+                            <ul>
+                                {% for spec in product.specifications %}
+                                    <li>{{ spec }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        {% else %}
+        <p class="empty-message">No products are available right now.</p>
+        {% endfor %}
+    </div>
+
+    <script>
+    function toggleSpecs(button) {
+        const content = button.nextElementSibling;
+        const isOpen = content.classList.toggle("show");
+
+        button.setAttribute("aria-expanded", isOpen);
+        button.textContent = isOpen
+            ? "Hide Specifications ▲"
+            : "View Specifications ▼";
+    }
+</script>
+
+<a href="{{ url_for('about') }}">Go to About page</a>
+
+</body>
+</html>
