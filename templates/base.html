@@ -1,0 +1,41 @@
+<!--Contains the common navigation, page structure and stylesheet reference-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Thavma{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h1>Thavma Product Catalog</h1>
+        <p>Explore our handcrafted products</p>
+    </header>
+
+    <nav class="navigation">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('bible_covers') }}">Bible Covers</a>
+        <a href="{{ url_for('rosary_pouch') }}">Rosary Pouches</a>
+        <a href="{{ url_for('figurines') }}">Figurines</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </nav>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>Contact No.: </p>
+        <p>&copy; 2026 Thavma. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
