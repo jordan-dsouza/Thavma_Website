@@ -67,6 +67,11 @@
             color: #555;
         }
 
+        .centered-image{
+            display: block;
+            margin: 0 auto;
+        }
+
         @media (max-width: 600px) {
             .navigation {
                 gap: 10px;
@@ -89,6 +94,7 @@
         <h1>Thavma Product Catalog</h1>
         <p>Explore our handcrafted products</p>
     </header>
+    <img src="/static/images/hat.jpg" alt="Description of the image" width="300" class="centered-image">
 
     <nav class="navigation">
         <a href="{{ url_for('home') }}">Home</a>
