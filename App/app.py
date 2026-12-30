@@ -91,6 +91,10 @@ def home():
     # Renders the catalog layout and passes the product list
     return render_template('index.html', products=PRODUCTS)
 
+@app.route('/bible_covers')
+def bible_covers():
+    return render_template('bible_covers.html')
+
 @app.route('/rosary_pouch')
 def rosary_pouch():
     return render_template('rosary_pouch.html')
