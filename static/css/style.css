@@ -1,0 +1,214 @@
+
+/* Global styling */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    width: 100%;
+    margin: 0;
+}
+
+body {
+    background-color: #ffc0cb;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+    color: #333;
+}
+
+/* Header */
+
+.site-header {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.site-header h1 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.site-header p {
+    color: #555;
+    font-size: 18px;
+}
+
+/* Navigation */
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 20px auto 40px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.navigation a:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Main content */
+
+.main-content {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 300px;
+    margin: 0 auto;
+}
+
+/* Home page */
+
+.home-image {
+    text-align: center;
+    margin: 20px auto;
+}
+
+.centered-image {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.welcome {
+    text-align: center;
+    max-width: 750px;
+    margin: 50px auto;
+    line-height: 1.7;
+    color: #444;
+}
+
+/* Collection page */
+
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.price {
+    font-weight: bold;
+}
+
+/* Specifications */
+
+.spec-btn {
+    background-color: #3498db;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.spec-btn:hover {
+    background-color: #2980b9;
+}
+
+.spec-content {
+    display: none;
+    padding: 10px;
+}
+
+.spec-content.show {
+    display: block;
+}
+
+/* Footer */
+
+.site-footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+    color: #555;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navigation {
+        gap: 10px;
+    }
+
+    .navigation a {
+        padding: 8px;
+    }
+
+    .site-header {
+        padding: 25px 10px;
+    }
+}
+
+
+
+/* Home page layout */
+
+.home-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.home-image {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+}
+
+.centered-image {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.home-container .welcome {
+    width: 100%;
+    max-width: 750px;
+    margin: 50px auto;
+    text-align: center;
+}
