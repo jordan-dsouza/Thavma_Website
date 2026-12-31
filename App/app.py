@@ -25,7 +25,7 @@ def load_products():
             product = {
                 "id": int(row["ID"]),
                 "name": row["Name"],
-                "price": row["Price"],
+                "price": f"₹{row["Price"].strip()}",
                 "category": row["Category"],
                 "image": row["Image"],
                 "image_url": (
