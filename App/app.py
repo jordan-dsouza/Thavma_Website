@@ -1,82 +1,61 @@
+
 import os
+import csv
 from flask import Flask, render_template
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_DIR = os.path.dirname(BASE_DIR)
 
 app = Flask(
     __name__,
-    template_folder=os.path.join(BASE_DIR, '..', 'templates'),
-    static_folder=os.path.join(BASE_DIR, '..', 'static')
+    template_folder=os.path.join(PROJECT_DIR, 'templates'),
+    static_folder=os.path.join(PROJECT_DIR, 'static')
 )
 
-# Book Covers
-BIBLE_COVERS = [
-    {
-        "id": 1,
-        "name": "Book Cover",
-        "price": "$9.50",
-        "category": "Book Covers",
-        "image": "/static/images/hat.jpg",
-        "specifications": [
-            "AAAA",
-            "PPPP",
-            "10X10",
-            "NA"
-        ]
-    },
-    {
-        "id": 2,
-        "name": "Decorative Book Cover",
-        "price": "$9.50",
-        "category": "Book Covers",
-        "image": "/static/images/hat.jpg",
-        "specifications": [
-            "AA",
-            "PPLP",
-            "9X10",
-            "NA"
-        ]
-    }
-]
+CSV_FILE = os.path.join(PROJECT_DIR, 'data', 'products.csv')
 
-# Rosary Pouches
-ROSARY_POUCHES = [
-    {
-        "id": 3,
-        "name": "Rosary Pouch",
-        "price": "$9.99",
-        "category": "Pouches",
-        "image": "/static/images/hat.jpg",
-        "specifications": [
-            "Beginner-friendly Python tutorials",
-            "NA",
-            "4X5",
-            "ABCD"
-        ]
-    }
-]
 
-# Figurines
-FIGURINES = [
-    {
-        "id": 4,
-        "name": "Figurine",
-        "price": "$89.99",
-        "category": "Figurines",
-        "image": "/static/images/hat.jpg",
-        "specifications": [
-            "ABCD",
-            "3X4",
-            "PQRS",
-            "NA"
-        ]
-    }
-]
+def load_products():
+    products = []
+
+    with open(CSV_FILE, mode='r', encoding='utf-8-sig', newline='') as file:
+        reader = csv.DictReader(file)
+
+        for row in reader:
+            product = {
+                "id": int(row["id"]),
+                "name": row["name"],
+                "price": row["price"],
+                "category": row["category"],
+                "image": row["image"],
+                "image_url": (
+                    f"/static/images/{row['image'].replace(chr(92), '/')}"
+                ),
+                "specifications": [
+                    spec.strip()
+                    for spec in row["specifications"].split(";")
+                    if spec.strip()
+                ]
+            }
+
+            products.append(product)
+
+    return products
+
+
+def get_products_by_category(category):
+    products = load_products()
+
+    return [
+        product for product in products
+        if product["category"].lower() == category.lower()
+    ]
 
 
 @app.route('/')
 def home():
-    return render_template('index.html')
+    products = load_products()
+    return render_template('index.html', products=products)
 
 
 @app.route('/bible_covers')
@@ -84,7 +63,7 @@ def bible_covers():
     return render_template(
         'category.html',
         title="Bible Covers",
-        products=BIBLE_COVERS
+        products=get_products_by_category("Book Covers")
     )
 
 
@@ -93,7 +72,7 @@ def rosary_pouch():
     return render_template(
         'category.html',
         title="Rosary Pouches",
-        products=ROSARY_POUCHES
+        products=get_products_by_category("Rosary Pouches")
     )
 
 
@@ -102,7 +81,7 @@ def figurines():
     return render_template(
         'category.html',
         title="Figurines",
-        products=FIGURINES
+        products=get_products_by_category("Figurines")
     )
 
 
@@ -112,4 +91,4 @@ def about():
 
 
 if __name__ == '__main__':
-    app.run(port=5000, debug=True)
+    app.run(port=5000)
