@@ -23,17 +23,17 @@ def load_products():
 
         for row in reader:
             product = {
-                "id": int(row["id"]),
-                "name": row["name"],
-                "price": row["price"],
-                "category": row["category"],
-                "image": row["image"],
+                "id": int(row["ID"]),
+                "name": row["Name"],
+                "price": row["Price"],
+                "category": row["Category"],
+                "image": row["Image"],
                 "image_url": (
-                    f"/static/images/{row['image'].replace(chr(92), '/')}"
+                    f"/static/images/{row['Image'].replace(chr(92), '/')}"
                 ),
                 "specifications": [
                     spec.strip()
-                    for spec in row["specifications"].split(";")
+                    for spec in row["Specifications"].split(";")
                     if spec.strip()
                 ]
             }
@@ -63,7 +63,7 @@ def bible_covers():
     return render_template(
         'category.html',
         title="Bible Covers",
-        products=get_products_by_category("Book Covers")
+        products=get_products_by_category("Bible Covers")
     )
 
 
